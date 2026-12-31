@@ -1,0 +1,127 @@
+{
+  "version": "pawportraits-synthetic-v1",
+  "seed": 42,
+  "note": "Trained on synthetic data; coefficients validate the pipeline, retrain on real labelled data before production claims.",
+  "photo": {
+    "features": [
+      "brightness",
+      "contrast",
+      "sharpness",
+      "colorfulness",
+      "center_subject",
+      "blur",
+      "saturation",
+      "face_proxy"
+    ],
+    "mean": [
+      0.4968302199321578,
+      0.49942207110129333,
+      0.5019775890506825,
+      0.49689613420427825,
+      0.5025053047034138,
+      0.4962953783350708,
+      0.4997020034157226,
+      0.5005843433459115
+    ],
+    "std": [
+      0.1606797890156892,
+      0.13887724283695327,
+      0.14846766035182157,
+      0.15152520317464135,
+      0.1630180781263752,
+      0.176971363596626,
+      0.15613105342163994,
+      0.1682188808077329
+    ],
+    "coef": [
+      2.054019084250912,
+      1.5233952091122187,
+      2.0679500154041692,
+      1.2743635994083164,
+      2.3949874998663607,
+      -3.010197274936162,
+      0.8896685119718813,
+      2.769749870008956
+    ],
+    "intercept": 43.7761522697616,
+    "scale": "linear clip: score = clip(intercept + sum(coef_i * (x_i-mean_i)/std_i), 0, 100)"
+  },
+  "conversion": {
+    "features": [
+      "photo_score",
+      "story_words",
+      "age_months",
+      "health_ready",
+      "goal_urgency",
+      "shares",
+      "species_dog",
+      "senior"
+    ],
+    "mean": [
+      54.54300248802349,
+      125.48136324803826,
+      48.293715672601266,
+      0.7246666666666667,
+      0.4493486390977192,
+      10.332,
+      0.5691111111111111,
+      0.10422222222222222
+    ],
+    "std": [
+      17.895803438206663,
+      93.22012860365415,
+      37.26514037894506,
+      0.44668208928596614,
+      0.21479227441385695,
+      3.505550899803196,
+      0.4952006202752349,
+      0.3055486059815701
+    ],
+    "coef": [
+      0.517013082189341,
+      0.10565145151401269,
+      -0.04859157288335645,
+      0.3038692801335035,
+      0.19871891143809092,
+      0.14061889615815884,
+      -0.011630239570571615,
+      -0.14012181226313242
+    ],
+    "intercept": -1.4532280975811895,
+    "scale": "P(donate) = sigmoid(intercept + sum(coef_i * (x_i-mean_i)/std_i)); photo_score 0-100, story_words count, age_months months, health_ready/species_dog/senior 0-1, goal_urgency 0-1, shares count",
+    "threshold_best_f1": 0.16999999999999998
+  },
+  "bot": {
+    "features": [
+      "velocity",
+      "duplicate_hash",
+      "timing_fast",
+      "honeypot",
+      "new_account"
+    ],
+    "mean": [
+      3.4475528621699043,
+      0.114,
+      0.19166666666666668,
+      0.05,
+      0.36133333333333334
+    ],
+    "std": [
+      4.704210295776943,
+      0.31781126474685184,
+      0.39361218928731895,
+      0.21794494717703033,
+      0.48038688112347866
+    ],
+    "coef": [
+      3.749078535668397,
+      0.7625915362663093,
+      0.9725339333109347,
+      0.7136696745314046,
+      0.5920916778065344
+    ],
+    "intercept": -2.6675152463141956,
+    "scale": "P(bot) = sigmoid(intercept + sum(coef_i * (x_i-mean_i)/std_i)); velocity = submissions/minute, other features 0-1",
+    "decision_rule": "p<0.30 allow; 0.30<=p<0.70 review; p>=0.70 block"
+  }
+}

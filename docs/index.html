@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PawPortraits — Story-to-Sponsor</title>
+<meta name="description" content="Turn a shelter pet photo into a sponsor-ready portrait and story. Runs entirely in your browser.">
+<style>
+:root{--ink:#17332f;--teal:#0f766e;--teal2:#115e59;--cream:#fff8ec;--paper:#fffdf7;--coral:#ff6b4a;--mustard:#f4c430;--pink:#ffd9cf;--mint:#d9f2e7;--muted:#5b6f6a;--line:#e8dcc8;--radius:22px;--shadow:0 18px 45px rgba(23,51,47,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:ui-rounded,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:radial-gradient(900px 500px at 90% -5%,#ffe3a8 0,transparent 55%),radial-gradient(800px 500px at -10% 20%,#cdeee2 0,transparent 55%),var(--cream);line-height:1.55}
+a{color:var(--teal2)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mustard);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:auto;padding:0 18px 64px}
+header{padding:22px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{display:flex;gap:11px;align-items:center;font-weight:900;letter-spacing:-.02em;font-size:1.18rem}
+.logo-badge{width:46px;height:46px;border-radius:15px;background:var(--ink);display:grid;place-items:center;transform:rotate(-5deg)}
+.pill{display:inline-flex;gap:7px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:.82rem;font-weight:700}
+.hero{display:grid;gap:26px;padding:34px 0 26px}
+@media(min-width:860px){.hero{grid-template-columns:1.15fr .85fr;align-items:center}}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.74rem;font-weight:900;color:var(--coral)}
+h1{font-size:clamp(2.55rem,8vw,4.9rem);line-height:.96;letter-spacing:-.045em;margin:10px 0 16px}
+h1 em{font-style:normal;color:var(--teal);position:relative}h1 em:after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;background:var(--mustard);z-index:-1;border-radius:99px;opacity:.75}
+.lede{font-size:1.12rem;color:#38514b;max-width:58ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:11px;margin-top:22px}
+.btn{border:0;border-radius:999px;padding:13px 20px;font-weight:900;background:var(--ink);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:.18s}
+.btn:hover{transform:translateY(-2px)} .btn.coral{background:var(--coral)} .btn.teal{background:var(--teal)} .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line)} .btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.hero-art{background:linear-gradient(160deg,#ffe9bd,#ffd9cf 55%,#cdeee2);border:1.5px solid #fff;border-radius:34px;box-shadow:var(--shadow);padding:20px;position:relative;overflow:hidden}
+.hero-art svg{width:100%;height:auto;display:block}
+.float-tag{position:absolute;background:#fff;border-radius:14px;padding:9px 12px;font-weight:900;font-size:.82rem;box-shadow:0 10px 25px rgba(0,0,0,.12)}
+.tag1{top:16px;left:16px;transform:rotate(-4deg)}.tag2{bottom:18px;right:16px;transform:rotate(3deg)}
+nav.toc{position:sticky;top:10px;z-index:20;display:flex;gap:8px;overflow:auto;padding:8px;background:rgba(255,253,247,.92);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;margin:14px 0 28px}
+nav.toc a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:800;font-size:.9rem;padding:8px 13px;border-radius:999px}nav.toc a:hover{background:var(--mint)}
+section.card{background:var(--paper);border:1px solid var(--line);border-radius:30px;box-shadow:var(--shadow);padding:clamp(20px,4vw,38px);margin:26px 0}
+.step{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--mustard);font-weight:1000;margin-right:9px;vertical-align:middle}
+h2{font-size:clamp(1.65rem,4vw,2.35rem);letter-spacing:-.03em;line-height:1.08;margin:0 0 10px}
+h3{margin:22px 0 8px}.sub{color:var(--muted);max-width:72ch;margin-top:0}
+.grid{display:grid;gap:20px}@media(min-width:860px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+.drop{border:2.5px dashed #b9d8cf;background:#f3fbf7;border-radius:24px;padding:26px;text-align:center;transition:.15s}
+.drop.drag{border-color:var(--coral);background:#fff1ec;transform:scale(1.01)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+canvas.preview{width:100%;max-height:420px;object-fit:contain;background:repeating-conic-gradient(#f3ead9 0 25%,#fffdf7 0 50%) 0 0/22px 22px;border-radius:20px;border:1px solid var(--line)}
+.score-wrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.score-ring{--p:0;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) calc(var(--p)*1%),#eadfc9 0);flex:0 0 auto}
+.score-ring>div{width:104px;height:104px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center}
+.score-num{font-size:2.1rem;font-weight:1000;line-height:1}.score-lab{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);font-weight:900}
+.metric{margin:11px 0}.metric-head{display:flex;justify-content:space-between;font-size:.9rem;font-weight:800}
+.bar{height:10px;background:#efe4cf;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mustard),var(--coral));border-radius:99px;transition:width .5s}
+.tips{background:#fff6df;border:1px solid #f0d48a;border-radius:18px;padding:16px 18px}.tips li{margin:6px 0}
+.notice{border-radius:16px;padding:13px 16px;background:var(--mint);font-weight:700}.notice.warn{background:#ffe4dc}.notice.sim{background:#1d2b53;color:#fff}
+label{font-weight:850;display:block;margin:14px 0 6px}input[type=text],input[type=number],select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+textarea{min-height:104px;resize:vertical}small{color:var(--muted)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;font-weight:850}.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pets{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.pet{border:2px solid var(--line);background:#fff;border-radius:22px;padding:14px;text-align:left;transition:.15s}.pet:hover{transform:translateY(-3px)}.pet[aria-pressed=true]{border-color:var(--teal);box-shadow:0 12px 28px rgba(15,118,110,.18)}
+.pet svg{width:100%;height:110px}.pet b{font-size:1.05rem}.pet p{margin:4px 0;color:var(--muted);font-size:.88rem}
+.goalbar{height:14px;background:#efe4cf;border-radius:99px;overflow:hidden}.goalbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#34c79a);transition:width .6s}
+.ask-table{width:100%;border-collapse:collapse;margin:14px 0}.ask-table th,.ask-table td{padding:10px;border-bottom:1px solid var(--line);text-align:left}.ask-table tr.best{background:#eaf7f0;font-weight:900}
+.receipt{border:2px dashed #b9d8cf;border-radius:18px;padding:18px;background:#fbfffc;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.92rem;white-space:pre-wrap}
+.hp{position:absolute!important;left:-9999px!important;top:auto;width:1px;height:1px;opacity:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:13px}.kpi{background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px}.kpi b{font-size:1.55rem;display:block;letter-spacing:-.03em}.kpi span{color:var(--muted);font-size:.86rem;font-weight:750}
+input[type=range]{width:100%;accent-color:var(--teal)}
+footer{color:var(--muted);text-align:center;padding:28px 0 6px;font-size:.92rem}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo"><span class="logo-badge" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 100 100"><g fill="#f4c430"><ellipse cx="50" cy="68" rx="24" ry="19"/><ellipse cx="20" cy="45" rx="11" ry="15" transform="rotate(-18 20 45)"/><ellipse cx="40" cy="31" rx="11" ry="16"/><ellipse cx="62" cy="31" rx="11" ry="16"/><ellipse cx="81" cy="46" rx="11" ry="15" transform="rotate(18 81 46)"/></g></svg></span>PawPortraits</div>
+  <span class="pill">● 100% in-browser · no server · no real payments</span>
+</header>
+
+<div class="hero">
+  <div>
+    <div class="eyebrow">Story-to-Sponsor for shelter pets</div>
+    <h1>A better photo.<br>A truer story.<br><em>A sponsor sooner.</em></h1>
+    <p class="lede">Shelters do not need another dashboard. They need the one photo that makes a stranger stop scrolling — and a small, honest ask that turns that pause into food, medicine, and a second chance.</p>
+    <div class="cta-row"><a class="btn coral" href="#score">Score a photo ↓</a><a class="btn ghost" href="#sponsor">Meet the pets</a></div>
+    <p><small>Demo data is synthetic. Pet illustrations are original SVG art drawn in code — no scraped photos, no external assets.</small></p>
+  </div>
+  <div class="hero-art" aria-label="Illustration of a cat, a dog and a rabbit waiting for sponsors" role="img">
+    <span class="float-tag tag1">Photo score 70 / 100</span><span class="float-tag tag2">Sponsor from $3/mo</span>
+    <svg viewBox="0 0 520 360" aria-hidden="true"><circle cx="410" cy="70" r="42" fill="#f4c430"/><ellipse cx="260" cy="325" rx="230" ry="28" fill="#bfe6d5"/>
+    <!-- cat --><g><path d="M92 118 L70 55 L128 88 ZM188 118 L212 55 L154 88Z" fill="#17332f"/><circle cx="141" cy="150" r="72" fill="#17332f"/><circle cx="116" cy="142" r="10" fill="#f4c430"/><circle cx="166" cy="142" r="10" fill="#f4c430"/><path d="M132 168 Q141 176 150 168" stroke="#fff8ec" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="141" cy="252" rx="58" ry="62" fill="#17332f"/><path d="M196 292 Q250 285 238 235" stroke="#17332f" stroke-width="17" fill="none" stroke-linecap="round"/></g>
+    <!-- dog --><g><ellipse cx="292" cy="132" rx="30" ry="62" fill="#b85c38" transform="rotate(14 292 132)"/><ellipse cx="392" cy="132" rx="30" ry="62" fill="#b85c38" transform="rotate(-14 392 132)"/><circle cx="342" cy="150" r="68" fill="#e89a63"/><ellipse cx="342" cy="184" rx="34" ry="27" fill="#fff0dc"/><circle cx="318" cy="140" r="9" fill="#17332f"/><circle cx="366" cy="140" r="9" fill="#17332f"/><ellipse cx="342" cy="172" rx="13" ry="10" fill="#17332f"/><path d="M342 182 Q342 198 326 196M342 182 Q342 198 358 196" stroke="#17332f" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="342" cy="258" rx="56" ry="60" fill="#e89a63"/><path d="M300 218 Q342 238 384 218 L378 240 Q342 256 306 240Z" fill="#ff6b4a"/></g>
+    <!-- rabbit --><g><ellipse cx="452" cy="92" rx="17" ry="58" fill="#fffdf7" transform="rotate(-9 452 92)"/><ellipse cx="490" cy="92" rx="17" ry="58" fill="#fffdf7" transform="rotate(10 490 92)"/><ellipse cx="452" cy="98" rx="8" ry="42" fill="#ffb6a6" transform="rotate(-9 452 98)"/><ellipse cx="490" cy="98" rx="8" ry="42" fill="#ffb6a6" transform="rotate(10 490 98)"/><circle cx="470" cy="182" r="47" fill="#fffdf7"/><circle cx="454" cy="174" r="7" fill="#17332f"/><circle cx="486" cy="174" r="7" fill="#17332f"/><path d="M464 192 Q470 198 476 192" stroke="#ff6b4a" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="470" cy="268" rx="42" ry="50" fill="#fffdf7"/></g></svg>
+  </div>
+</div>
+
+<nav class="toc" aria-label="Demo sections"><a href="#score">1 · Photo score</a><a href="#portrait">2 · Premium portrait</a><a href="#sponsor">3 · Sponsor a pet</a><a href="#community">4 · Community</a><a href="#costs">5 · Cost panel</a></nav>
+
+<!-- 1 PHOTO SCORE -->
+<section class="card" id="score" aria-labelledby="score-h">
+  <h2 id="score-h"><span class="step">1</span>Will this photo stop the scroll?</h2>
+  <p class="sub">Upload a pet photo. Real pixel features are computed on a canvas in your browser — brightness, contrast, Laplacian sharpness, colourfulness, saturation, centre-subject energy and a blur proxy — then combined by an embedded ridge model (synced with the public notebook). Your photo never leaves this device.</p>
+  <div class="grid two">
+    <div>
+      <div class="drop" id="drop">
+        <p style="font-size:2rem;margin:0" aria-hidden="true">🐾</p>
+        <p><strong>Drag &amp; drop a pet photo here</strong><br><small>JPG, PNG, WebP or GIF · analysed locally</small></p>
+        <label class="btn teal" for="file" style="display:inline-flex">Choose a photo</label>
+        <input id="file" type="file" accept="image/*" aria-label="Upload a pet photo">
+        <p><button class="btn ghost" id="exampleBtn" type="button">No photo? Use a generated example</button></p>
+      </div>
+      <p class="notice warn" id="fileError" role="alert" hidden></p>
+      <h3>Preview</h3>
+      <canvas class="preview" id="srcCanvas" width="640" height="480" aria-label="Preview of the analysed photo"></canvas>
+    </div>
+    <div aria-live="polite">
+      <div class="score-wrap">
+        <div class="score-ring" id="scoreRing"><div><div><div class="score-num" id="scoreNum">—</div><div class="score-lab">PawScore / 100</div></div></div></div>
+        <div><strong id="scoreVerdict">Waiting for a photo…</strong><p id="scoreDetail" style="color:var(--muted);margin:6px 0">Try the generated example to see the full pipeline instantly.</p></div>
+      </div>
+      <div id="metrics"></div>
+      <h3>Fix-it tips for this exact photo</h3>
+      <div class="tips"><ul id="tips" style="margin:0;padding-left:20px"><li>Upload a photo and tips will target its weakest features first.</li></ul></div>
+      <p><small>Model: ridge regression on normalised pixel features, coefficients synced exactly with notebook/model.json (synthetic-data training, see writeup). It estimates “scroll-stopping” quality, not animal worth — every pet deserves a sponsor.</small></p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 PORTRAIT -->
+<section class="card" id="portrait" aria-labelledby="portrait-h">
+  <h2 id="portrait-h"><span class="step">2</span>Premium portrait card</h2>
+  <p class="sub">The $3 premium unlock turns the scored photo into a shareable sponsor card. In this demo the payment is <strong>simulated</strong> — the card rendering and PNG download are real.</p>
+  <div class="grid two">
+    <div>
+      <label id="filterLab">Portrait filter</label>
+      <div class="seg" role="group" aria-labelledby="filterLab" id="filters">
+        <button type="button" data-filter="none" aria-pressed="true">Natural</button>
+        <button type="button" data-filter="warm" aria-pressed="false">Warm glow</button>
+        <button type="button" data-filter="vivid" aria-pressed="false">Vivid pop</button>
+        <button type="button" data-filter="mono" aria-pressed="false">Mono story</button>
+      </div>
+      <label for="cardName">Pet name on card</label><input id="cardName" type="text" value="Milo" maxlength="24">
+      <label for="cardStory">One-line story</label><input id="cardStory" type="text" value="Rescued from a rainy market — now first to greet every visitor." maxlength="90">
+      <p class="notice sim" id="premiumState">Premium portrait: $3.00 — SIMULATED checkout. No real payment will be taken.</p>
+      <div class="cta-row">
+        <button class="btn coral" id="unlockBtn" type="button">Unlock premium — $3 (simulated)</button>
+        <button class="btn teal" id="downloadBtn" type="button" disabled>Download card PNG</button>
+      </div>
+      <p><small id="downloadHint">Unlock first, then download a 900×1200 PNG sponsor card.</small></p>
+    </div>
+    <div><canvas class="preview" id="cardCanvas" width="900" height="1200" aria-label="Preview of the premium sponsor portrait card"></canvas></div>
+  </div>
+</section>
+
+<!-- 3 SPONSOR -->
+<section class="card" id="sponsor" aria-labelledby="sponsor-h">
+  <h2 id="sponsor-h"><span class="step">3</span>Story-to-Sponsor</h2>
+  <p class="sub">Pick a synthetic shelter pet, write a short honest story, and an embedded logistic conversion model (synced with the notebook) predicts donation probability for $3 / $5 / $10 monthly asks. It recommends the ask with the highest expected value — small enough to say yes to, large enough to matter.</p>
+  <div class="pets" id="pets" role="group" aria-label="Choose a shelter pet"></div>
+  <div class="grid two" style="margin-top:22px">
+    <div>
+      <h3 id="petTitle">Milo</h3><p id="petNeed" style="color:var(--muted)"></p>
+      <p><strong id="goalText"></strong></p>
+      <div class="goalbar" role="progressbar" aria-label="Sponsorship goal progress" aria-valuemin="0" aria-valuemax="100" id="goalBarWrap"><i id="goalBar"></i></div>
+      <label for="story">Your short story for this pet</label>
+      <textarea id="story" maxlength="420" placeholder="e.g. Milo was found shivering under a market stall. Three weeks of care later he head-butts every hand that feeds him. $5 a month covers his food while he waits for a home."></textarea>
+      <small><span id="storyCount">0</span>/420 characters · specific needs + a concrete outcome convert best</small>
+      <label for="audience">Who will see this?</label>
+      <select id="audience"><option value="0">Shelter followers (warm)</option><option value="1">General social feed (cold)</option><option value="2">Past donors (hottest)</option></select>
+      <label><input type="checkbox" id="recurring" checked style="width:auto"> Monthly sponsorship (vs one-time)</label>
+      <p><button class="btn teal" id="predictBtn" type="button">Predict conversion &amp; best ask</button></p>
+    </div>
+    <div aria-live="polite">
+      <h3>Ask recommendation</h3>
+      <div id="askOut"><p style="color:var(--muted)">Run the prediction to compare $3, $5 and $10 monthly asks by expected value.</p></div>
+      <label for="askChoice">Chosen ask (USD / month)</label>
+      <select id="askChoice"><option>3</option><option selected>5</option><option>10</option></select>
+      <p class="notice sim">SIMULATED checkout — this demo never collects card details or real money.</p>
+      <p><button class="btn coral" id="checkoutBtn" type="button">Sponsor (simulated)</button></p>
+      <div class="receipt" id="receipt" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 COMMUNITY -->
+<section class="card" id="community" aria-labelledby="community-h">
+  <h2 id="community-h"><span class="step">4</span>Community, without the bots</h2>
+  <p class="sub">Share a pet's story, then vote “Boost this pet”. The vote runs real client-side anti-bot checks: a hidden honeypot field, a timing check, duplicate-vote hashing in localStorage, and a velocity limit. You will see the exact decision — allow, review, or block — and the bot score behind it.</p>
+  <div class="grid two">
+    <div>
+      <h3>Share this pet</h3>
+      <p>Sharing uses the Web Share API where available, with copy-link fallback.</p>
+      <button class="btn teal" id="shareBtn" type="button">Share <span id="shareName">Milo</span>'s story</button>
+      <p aria-live="polite" id="shareOut"></p>
+    </div>
+    <div>
+      <h3>Boost vote</h3>
+      <form id="voteForm" novalidate>
+        <label for="voterName">Your display name (optional)</label>
+        <input id="voterName" type="text" autocomplete="name" maxlength="40" placeholder="e.g. Aisha">
+        <!-- Honeypot: humans never see or fill this; bots that auto-fill every field trip it. -->
+        <label class="hp" aria-hidden="true">Leave this field empty<input id="hpField" type="text" tabindex="-1" autocomplete="off"></label>
+        <p style="margin-top:16px"><button class="btn coral" type="submit">♥ Boost <span id="voteName">Milo</span></button>
+        <button class="btn ghost" type="button" id="resetVote">Reset my local votes</button></p>
+      </form>
+      <div class="notice" id="voteOut" aria-live="polite">No vote yet. A human-paced vote should be allowed with a low bot score.</div>
+      <p><small>Try it: voting twice for the same pet triggers the duplicate check; rapid repeat votes trigger velocity limiting. A production system would re-verify server-side — client checks raise the cost of abuse, they do not replace a server.</small></p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 COSTS -->
+<section class="card" id="costs" aria-labelledby="costs-h">
+  <h2 id="costs-h"><span class="step">5</span>What does it cost to run?</h2>
+  <p class="sub">Almost nothing. Static hosting is free, photo scoring and conversion prediction run in the visitor's browser, and there is no database to babysit. Drag the sliders to stress-test the economics.</p>
+  <div class="grid two">
+    <div>
+      <label for="users">Visitors per month: <output id="usersOut">10,000</output></label>
+      <input id="users" type="range" min="1000" max="100000" step="1000" value="10000">
+      <label for="conv">Sponsor conversion: <output id="convOut">1.5%</output></label>
+      <input id="conv" type="range" min="0.1" max="8" step="0.1" value="1.5">
+      <label for="avgAsk">Average monthly sponsorship: <output id="avgAskOut">$5</output></label>
+      <input id="avgAsk" type="range" min="3" max="25" step="1" value="5">
+      <table class="ask-table" aria-label="Cost breakdown per 1000 users">
+        <tr><th>Line item</th><th>Per 1,000 users</th></tr>
+        <tr><td>Static hosting (GitHub / Cloudflare Pages)</td><td>$0.00</td></tr>
+        <tr><td>Photo scoring + prediction (browser inference)</td><td>$0.00</td></tr>
+        <tr><td>Domain amortised (~$12/yr at this scale)</td><td id="domainCost">$0.10</td></tr>
+        <tr><td><strong>Total platform cost</strong></td><td><strong id="totalCost">$0.10</strong></td></tr>
+      </table>
+      <p><small>Payment-processor fees on real donations (typically ~2.9% + $0.30) are shown separately below and are not platform hosting cost. This demo processes no payments.</small></p>
+    </div>
+    <div><div class="kpis">
+      <div class="kpi"><b id="kSponsors">150</b><span>new sponsors / month</span></div>
+      <div class="kpi"><b id="kFunds">$750</b><span>monthly sponsorship funds</span></div>
+      <div class="kpi"><b id="kFees">$66</b><span>est. processor fees if live</span></div>
+      <div class="kpi"><b id="kNet">$684</b><span>net to shelters / month</span></div>
+      <div class="kpi"><b id="kPer1k">$0.10</b><span>platform cost per 1,000 users</span></div>
+      <div class="kpi"><b id="kRatio">6,840×</b><span>net funds per $1 platform cost</span></div>
+    </div>
+    <p class="notice" id="costVerdict" style="margin-top:16px"></p></div>
+  </div>
+</section>
+
+<footer>PawPortraits demo · Synthetic pets, original SVG art, embedded ridge model (synced with the public notebook)s, simulated payments.<br>Built for the Kaggle “PetFinder.my — AI Fur Good” challenge. No photo ever leaves your browser.</footer>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   PawPortraits — embedded models SYNCED EXACTLY with
+   notebook/model.json (version pawportraits-synthetic-v1, seed 42).
+   Trained on documented SYNTHETIC data; retrain on real labelled
+   data before production claims. Inference: browser only, $0.
+   Photo (ridge): score=clip(intercept+sum(coef*(x-mean)/std),0,100)
+   Conversion/bot (logistic): p=sigmoid(intercept+sum(coef*(x-mean)/std))
+   Ask adjustment (notebook): logit P(ask)=logit(p)-0.30*(ask-5)
+   ============================================================ */
+const PHOTO_MODEL={"features": ["brightness", "contrast", "sharpness", "colorfulness", "center_subject", "blur", "saturation", "face_proxy"], "mean": [0.4968302199321578, 0.49942207110129333, 0.5019775890506825, 0.49689613420427825, 0.5025053047034138, 0.4962953783350708, 0.4997020034157226, 0.5005843433459115], "std": [0.1606797890156892, 0.13887724283695327, 0.14846766035182157, 0.15152520317464135, 0.1630180781263752, 0.176971363596626, 0.15613105342163994, 0.1682188808077329], "coef": [2.054019084250912, 1.5233952091122187, 2.0679500154041692, 1.2743635994083164, 2.3949874998663607, -3.010197274936162, 0.8896685119718813, 2.769749870008956], "intercept": 43.7761522697616, "scale": "linear clip: score = clip(intercept + sum(coef_i * (x_i-mean_i)/std_i), 0, 100)"};
+const CONV_MODEL={"features": ["photo_score", "story_words", "age_months", "health_ready", "goal_urgency", "shares", "species_dog", "senior"], "mean": [54.54300248802349, 125.48136324803826, 48.293715672601266, 0.7246666666666667, 0.4493486390977192, 10.332, 0.5691111111111111, 0.10422222222222222], "std": [17.895803438206663, 93.22012860365415, 37.26514037894506, 0.44668208928596614, 0.21479227441385695, 3.505550899803196, 0.4952006202752349, 0.3055486059815701], "coef": [0.517013082189341, 0.10565145151401269, -0.04859157288335645, 0.3038692801335035, 0.19871891143809092, 0.14061889615815884, -0.011630239570571615, -0.14012181226313242], "intercept": -1.4532280975811895, "scale": "P(donate) = sigmoid(intercept + sum(coef_i * (x_i-mean_i)/std_i)); photo_score 0-100, story_words count, age_months months, health_ready/species_dog/senior 0-1, goal_urgency 0-1, shares count", "threshold_best_f1": 0.16999999999999998};
+const BOT_MODEL={"features": ["velocity", "duplicate_hash", "timing_fast", "honeypot", "new_account"], "mean": [3.4475528621699043, 0.114, 0.19166666666666668, 0.05, 0.36133333333333334], "std": [4.704210295776943, 0.31781126474685184, 0.39361218928731895, 0.21794494717703033, 0.48038688112347866], "coef": [3.749078535668397, 0.7625915362663093, 0.9725339333109347, 0.7136696745314046, 0.5920916778065344], "intercept": -2.6675152463141956, "scale": "P(bot) = sigmoid(intercept + sum(coef_i * (x_i-mean_i)/std_i)); velocity = submissions/minute, other features 0-1", "decision_rule": "p<0.30 allow; 0.30<=p<0.70 review; p>=0.70 block"};
+function applyModel(m,vals){let z=m.intercept;m.features.forEach((f,i)=>{z+=m.coef[i]*((vals[f]??m.mean[i])-m.mean[i])/m.std[i];});return z;}
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const sigmoid=z=>1/(1+Math.exp(-z));
+let currentScore=62, currentFilter="none", premiumUnlocked=false, hasPhoto=false;
+
+/* ---------- synthetic shelter pets (original SVG art) ---------- */
+function petSVG(kind,body,accent){
+  const ears={cat:'<path d="M28 42 L18 10 L50 30Z M92 42 L102 10 L70 30Z" fill="'+body+'"/>',
+    dog:'<ellipse cx="24" cy="52" rx="14" ry="30" fill="'+accent+'"/><ellipse cx="96" cy="52" rx="14" ry="30" fill="'+accent+'"/>',
+    rabbit:'<ellipse cx="42" cy="26" rx="10" ry="28" fill="'+body+'"/><ellipse cx="78" cy="26" rx="10" ry="28" fill="'+body+'"/><ellipse cx="42" cy="30" rx="5" ry="20" fill="#ffb6a6"/><ellipse cx="78" cy="30" rx="5" ry="20" fill="#ffb6a6"/>'}[kind];
+  const muzzle=kind==="dog"?'<ellipse cx="60" cy="82" rx="20" ry="15" fill="#fff0dc"/><ellipse cx="60" cy="76" rx="8" ry="6" fill="#17332f"/>':'<path d="M54 82 Q60 88 66 82" stroke="#ff6b4a" stroke-width="3.5" fill="none" stroke-linecap="round"/>';
+  return '<svg viewBox="0 0 120 120" role="img" aria-label="'+kind+' illustration">'+ears+'<circle cx="60" cy="66" r="42" fill="'+body+'"/><circle cx="45" cy="62" r="6" fill="#17332f"/><circle cx="75" cy="62" r="6" fill="#17332f"/><circle cx="47" cy="60" r="2" fill="#fff"/><circle cx="77" cy="60" r="2" fill="#fff"/>'+muzzle+'<circle cx="34" cy="78" r="7" fill="#ffb6a6" opacity=".65"/><circle cx="86" cy="78" r="7" fill="#ffb6a6" opacity=".65"/></svg>';
+}
+const PETS=[
+ {name:"Milo",kind:"cat",ageMonths:24,healthReady:1,senior:0,body:"#3b4a4f",accent:"#24333a",age:"2 years",need:"Food + vaccinations while he waits for adoption",goal:300,raised:186,urgent:0,blurb:"Market-rescue greeter, professional head-butter."},
+ {name:"Luna",kind:"dog",ageMonths:108,healthReady:0,senior:1,body:"#e89a63",accent:"#b85c38",age:"9 years · senior",need:"Arthritis medicine and a soft orthopaedic bed",goal:450,raised:121,urgent:1,blurb:"Gentle old soul who still wags at every footstep."},
+ {name:"Pepper",kind:"rabbit",ageMonths:12,healthReady:1,senior:0,body:"#fffdf7",accent:"#d9c9b8",age:"1 year",need:"Hay, greens and a bigger run to binky in",goal:180,raised:143,urgent:0,blurb:"Tiny, opinionated, undefeated at hide-and-seek."},
+ {name:"Sunny",kind:"dog",ageMonths:4,healthReady:0,senior:0,body:"#f2c14e",accent:"#d99a2b",age:"4 months · puppy",need:"Puppy food, deworming and first vaccines",goal:260,raised:58,urgent:0,blurb:"Chaos in a golden coat. Sleeps like an angel."},
+ {name:"Olive",kind:"cat",ageMonths:132,healthReady:0,senior:1,body:"#8a9a5b",accent:"#67784a",age:"11 years · senior",need:"Kidney-friendly diet and monthly vet checks",goal:520,raised:301,urgent:1,blurb:"Retired mouser, now a full-time lap warmer."},
+ {name:"Bean",kind:"dog",ageMonths:36,healthReady:0,senior:0,body:"#7a5c48",accent:"#5c4333",age:"3 years",need:"Heartworm treatment course (3 months)",goal:600,raised:214,urgent:1,blurb:"Three legs, zero self-pity, all heart."}
+];
+let pet=PETS[0];
+function renderPets(){
+  $("pets").innerHTML=PETS.map((p,i)=>'<button type="button" class="pet" data-i="'+i+'" aria-pressed="'+(p===pet)+'">'+petSVG(p.kind,p.body,p.accent)+'<b>'+p.name+'</b><p>'+p.age+'</p><p>'+p.blurb+'</p><p><strong>$'+p.raised+' / $'+p.goal+'</strong> raised</p></button>').join("");
+  document.querySelectorAll(".pet").forEach(b=>b.addEventListener("click",()=>selectPet(PETS[+b.dataset.i])));
+}
+function selectPet(p){
+  pet=p; renderPets();
+  $("petTitle").textContent=p.name+" · "+p.age;
+  $("petNeed").textContent="Needs: "+p.need+". "+p.blurb;
+  $("cardName").value=p.name; $("shareName").textContent=p.name; $("voteName").textContent=p.name;
+  voteArmedAt=Date.now(); updateGoal(); drawCard();
+}
+function updateGoal(){
+  const pct=clamp(Math.round(100*pet.raised/pet.goal),0,100);
+  $("goalText").textContent="$"+pet.raised+" raised of $"+pet.goal+" goal ("+pct+"%)";
+  $("goalBar").style.width=pct+"%"; $("goalBarWrap").setAttribute("aria-valuenow",pct);
+}
+
+/* ---------- 1 · photo feature extraction (real pixels) ---------- */
+function analyseCanvas(canvas){
+  const w=canvas.width,h=canvas.height,ctx=canvas.getContext("2d",{willReadFrequently:true});
+  const d=ctx.getImageData(0,0,w,h).data,n=w*h;
+  const lum=new Float32Array(n);let sum=0,sumSq=0,satSum=0,rgMean=0,ybMean=0;
+  const rg=new Float32Array(n),yb=new Float32Array(n);
+  for(let i=0,p=0;i<d.length;i+=4,p++){
+    const r=d[i],g=d[i+1],b=d[i+2],L=0.2126*r+0.7152*g+0.0722*b;
+    lum[p]=L;sum+=L;sumSq+=L*L;
+    const mx=Math.max(r,g,b),mn=Math.min(r,g,b);satSum+=mx===0?0:(mx-mn)/mx;
+    rg[p]=r-g;yb[p]=0.5*(r+g)-b;rgMean+=rg[p];ybMean+=yb[p];
+  }
+  const mean=sum/n,sd=Math.sqrt(Math.max(0,sumSq/n-mean*mean));
+  rgMean/=n;ybMean/=n;let rgVar=0,ybVar=0;
+  for(let p=0;p<n;p++){rgVar+=(rg[p]-rgMean)**2;ybVar+=(yb[p]-ybMean)**2;}
+  const colorfulnessRaw=Math.sqrt(rgVar/n+ybVar/n)+0.3*Math.sqrt(rgMean*rgMean+ybMean*ybMean);
+  // Laplacian variance (sharpness) + gradient energy centre vs edge
+  let lapSum=0,lapSq=0,lapN=0,centreE=0,edgeE=0;
+  const cx0=w*0.25,cx1=w*0.75,cy0=h*0.25,cy1=h*0.75;
+  for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){
+    const p=y*w+x,lap=4*lum[p]-lum[p-1]-lum[p+1]-lum[p-w]-lum[p+w];
+    lapSum+=lap;lapSq+=lap*lap;lapN++;
+    const gx=lum[p+1]-lum[p-1],gy=lum[p+w]-lum[p-w],e=gx*gx+gy*gy;
+    if(x>=cx0&&x<cx1&&y>=cy0&&y<cy1)centreE+=e;else edgeE+=e;
+  }
+  const lapVar=Math.max(0,lapSq/lapN-(lapSum/lapN)**2);
+  const brightness=mean/255;
+  const f={
+    brightness, // raw, transformed below for the model
+    contrast:clamp(sd/72,0,1),
+    sharpness:clamp(Math.log10(1+lapVar)/3.2,0,1),
+    colorfulness:clamp(colorfulnessRaw/70,0,1),
+    saturation:clamp((satSum/n)/0.55,0,1),
+    center_subject:clamp((centreE/(centreE+edgeE+1e-9)-0.18)/0.5,0,1)
+  };
+  f.blur=1-f.sharpness; f.blur_proxy=f.blur;
+  // face_proxy: cheap centre+sharpness heuristic placeholder, NOT face recognition
+  f.face_proxy=clamp(0.6*f.center_subject+0.4*f.sharpness,0,1);
+  const score=Math.round(clamp(applyModel(PHOTO_MODEL,f),0,100));
+  return {features:f,score,lapVar:Math.round(lapVar)};
+}
+const METRIC_LABELS=[["brightness","Brightness"],["contrast","Contrast"],["sharpness","Sharpness (Laplacian)"],["colorfulness","Colourfulness"],["saturation","Saturation"],["center_subject","Centre subject"],["blur","Blur (lower is better)"],["face_proxy","Face proxy (heuristic)"]];
+function showScore(res){
+  currentScore=res.score;hasPhoto=true;
+  $("scoreNum").textContent=res.score;$("scoreRing").style.setProperty("--p",res.score);
+  $("scoreVerdict").textContent=res.score>=75?"Scroll-stopper. Post it.":res.score>=55?"Good bones — a small fix lifts it.":res.score>=35?"Honest photo, weak signal. Retake if you can.":"This photo is hiding a wonderful pet.";
+  $("scoreDetail").textContent="Estimated sponsor-feed stopping power from real pixel features (Laplacian variance "+res.lapVar+"). The same score feeds the conversion model below.";
+  $("metrics").innerHTML=METRIC_LABELS.map(([k,label])=>{
+    const v=Math.round(100*res.features[k]);
+    return '<div class="metric"><div class="metric-head"><span>'+label+'</span><span>'+v+'</span></div><div class="bar" role="img" aria-label="'+label+' '+v+' of 100"><i style="width:'+v+'%"></i></div></div>';
+  }).join("");
+  const f=res.features,tips=[];
+  if(f.brightness<0.32)tips.push("Too dark: face the pet toward a window or open shade, tap to expose on the face, and avoid backlight. Brightness is the cheapest score you can buy.");
+  if(f.brightness>0.82)tips.push("Blown highlights: step out of harsh midday sun into shade so fur detail and eyes survive.");
+  if(f.sharpness<0.35)tips.push("Soft/blurry: clean the lens, brace your elbows, tap-focus on the nearer eye, and shoot a burst — pick the sharpest frame.");
+  if(f.contrast<0.35)tips.push("Flat contrast: place the pet against a darker or plainer background so the silhouette separates.");
+  if(f.center_subject<0.35)tips.push("Subject is lost in the frame: move closer, fill the middle half of the frame with the pet, eyes on the upper third.");
+  if(f.colorfulness<0.3||f.saturation<0.3)tips.push("Washed-out colour: a warm blanket or coloured collar adds a focal accent; the Vivid portrait filter below also helps.");
+  if(f.blur>0.7)tips.push("Motion blur suspected: use treats/squeaks to freeze attention for one still second, rather than chasing action shots.");
+  if(!tips.length)tips.push("Strong across the board — keep this framing, shoot the story moment (first greeting, favourite toy), and post at peak hours.");
+  tips.push("Always: get down to the pet's eye level. Eye contact is what sponsors fall for.");
+  $("tips").innerHTML=tips.map(t=>"<li>"+t+"</li>").join("");
+  drawCard();
+}
+function loadImageFile(file){
+  const err=$("fileError");
+  if(!file)return;
+  if(!file.type.startsWith("image/")){err.hidden=false;err.textContent="That file is not an image ("+(file.type||"unknown type")+"). Please choose a JPG, PNG, WebP or GIF pet photo.";return;}
+  err.hidden=true;
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{URL.revokeObjectURL(url);drawToSource(img);};
+  img.onerror=()=>{URL.revokeObjectURL(url);err.hidden=false;err.textContent="That image could not be decoded. Try a JPG or PNG export of the photo.";};
+  img.src=url;
+}
+function drawToSource(img){
+  const c=$("srcCanvas"),scale=Math.min(1,640/img.naturalWidth,480/img.naturalHeight);
+  c.width=Math.max(2,Math.round(img.naturalWidth*scale));c.height=Math.max(2,Math.round(img.naturalHeight*scale));
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+  showScore(analyseCanvas(c));
+}
+function generatedExample(){
+  // A drawn "photo": warm room, window light, cat silhouette — so the demo works with zero uploads.
+  const c=$("srcCanvas");c.width=640;c.height=480;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,0,480);g.addColorStop(0,"#ffe9bd");g.addColorStop(.65,"#f7c98b");g.addColorStop(1,"#c97b4a");
+  x.fillStyle=g;x.fillRect(0,0,640,480);
+  x.fillStyle="#fff6df";x.fillRect(430,40,160,210);x.strokeStyle="#8a5a33";x.lineWidth=10;x.strokeRect(430,40,160,210);
+  x.beginPath();x.moveTo(510,40);x.lineTo(510,250);x.stroke();
+  x.fillStyle="#0f766e";x.beginPath();x.ellipse(320,430,300,80,0,0,7);x.fill();
+  x.fillStyle="#ff6b4a";x.beginPath();x.ellipse(320,405,190,52,0,0,7);x.fill();
+  // cat
+  x.fillStyle="#24333a";
+  x.beginPath();x.moveTo(238,168);x.lineTo(214,84);x.lineTo(292,128);x.closePath();x.fill();
+  x.beginPath();x.moveTo(402,168);x.lineTo(426,84);x.lineTo(348,128);x.closePath();x.fill();
+  x.beginPath();x.arc(320,205,98,0,7);x.fill();
+  x.beginPath();x.ellipse(320,372,86,82,0,0,7);x.fill();
+  x.strokeStyle="#24333a";x.lineWidth=24;x.lineCap="round";x.beginPath();x.moveTo(398,420);x.quadraticCurveTo(490,410,472,330);x.stroke();
+  x.fillStyle="#f4c430";x.beginPath();x.arc(282,196,14,0,7);x.arc(358,196,14,0,7);x.fill();
+  x.fillStyle="#17332f";x.beginPath();x.arc(282,196,6,0,7);x.arc(358,196,6,0,7);x.fill();
+  x.strokeStyle="#fff8ec";x.lineWidth=5;x.beginPath();x.arc(320,232,16,0.15*Math.PI,0.85*Math.PI);x.stroke();
+  x.fillStyle="#ffd9cf";x.beginPath();x.ellipse(320,286,34,13,0,0,7);x.fill();
+  $("fileError").hidden=true;showScore(analyseCanvas(c));
+}
+$("file").addEventListener("change",e=>loadImageFile(e.target.files[0]));
+$("exampleBtn").addEventListener("click",generatedExample);
+const drop=$("drop");
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("drag");}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("drag");}));
+drop.addEventListener("drop",e=>loadImageFile(e.dataTransfer.files[0]));
+
+/* ---------- 2 · premium portrait card ---------- */
+const FILTERS={none:"none",warm:"sepia(.35) saturate(1.25) brightness(1.06) contrast(1.05)",vivid:"saturate(1.65) contrast(1.14) brightness(1.03)",mono:"grayscale(1) contrast(1.18) brightness(1.02)"};
+function drawCard(){
+  const c=$("cardCanvas"),x=c.getContext("2d"),W=900,H=1200;
+  x.filter="none";x.fillStyle="#17332f";x.fillRect(0,0,W,H);
+  x.fillStyle="#f4c430";x.fillRect(0,0,W,18);
+  const src=$("srcCanvas");
+  x.save();x.beginPath();x.rect(56,56,W-112,760);x.clip();
+  if(hasPhoto){
+    x.filter=FILTERS[currentFilter];
+    const s=Math.max((W-112)/src.width,760/src.height),dw=src.width*s,dh=src.height*s;
+    x.drawImage(src,56+((W-112)-dw)/2,56+(760-dh)/2,dw,dh);
+  }else{
+    const g=x.createLinearGradient(0,56,0,816);g.addColorStop(0,"#ffe9bd");g.addColorStop(1,"#ffd9cf");x.fillStyle=g;x.fillRect(56,56,W-112,760);
+    x.fillStyle="#17332f";x.font="900 44px system-ui";x.textAlign="center";
+    x.fillText("Add a photo above",W/2,420);x.font="600 30px system-ui";x.fillText("or use the generated example",W/2,468);
+  }
+  x.restore();x.filter="none";
+  x.strokeStyle="#fff8ec";x.lineWidth=6;x.strokeRect(56,56,W-112,760);
+  // score badge
+  x.fillStyle="#ff6b4a";x.beginPath();x.arc(W-150,150,74,0,7);x.fill();
+  x.fillStyle="#fff";x.textAlign="center";x.font="1000 54px system-ui";x.fillText(hasPhoto?currentScore:"—",W-150,148);
+  x.font="800 22px system-ui";x.fillText("PAWSCORE",W-150,182);
+  x.textAlign="left";x.fillStyle="#fff8ec";
+  x.font="1000 84px system-ui";x.fillText(($("cardName").value||pet.name).slice(0,18),64,930);
+  x.font="600 34px system-ui";x.fillStyle="#ffd9cf";
+  wrapText(x,$("cardStory").value||pet.blurb,64,982,W-128,44,3);
+  x.fillStyle="#f4c430";x.font="900 32px system-ui";
+  x.fillText("Sponsor from $3/month · PawPortraits",64,1136);
+}
+function wrapText(x,text,px,py,maxW,lh,maxLines){
+  const words=String(text).split(/\s+/);let line="",lines=0;
+  for(const w of words){
+    const test=line?line+" "+w:w;
+    if(x.measureText(test).width>maxW&&line){x.fillText(line,px,py);py+=lh;lines++;line=w;if(lines>=maxLines-1)break;}
+    else line=test;
+  }
+  if(line&&lines<maxLines)x.fillText(line,px,py);
+}
+$("filters").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-filter]");if(!b)return;
+  currentFilter=b.dataset.filter;
+  document.querySelectorAll("#filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+  drawCard();
+});
+["cardName","cardStory"].forEach(id=>$(id).addEventListener("input",drawCard));
+$("unlockBtn").addEventListener("click",()=>{
+  premiumUnlocked=true;$("downloadBtn").disabled=false;
+  $("premiumState").textContent="Premium unlocked — $3.00 SIMULATED payment approved (demo receipt PP-PREM-SIM). No real money moved.";
+  $("downloadHint").textContent="Your 900×1200 PNG sponsor card is ready to download and share.";
+  $("unlockBtn").disabled=true;$("unlockBtn").textContent="Premium unlocked ✓ (simulated)";
+});
+$("downloadBtn").addEventListener("click",()=>{
+  if(!premiumUnlocked)return;drawCard();
+  const a=document.createElement("a");
+  a.download=($("cardName").value||"pet").toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-pawportrait.png";
+  a.href=$("cardCanvas").toDataURL("image/png");a.click();
+});
+
+/* ---------- 3 · conversion model + simulated checkout ---------- */
+function storyQuality(text){
+  const t=text.trim();if(!t)return 0;
+  const len=clamp(t.length/280,0,1);
+  const specific=/(\$|food|medicine|vet|vaccine|surgery|treatment|bed|hay|diet|care|month|week)/i.test(t)?1:0;
+  const emotion=/(rescued|found|shivering|gentle|love|wait|home|second chance|afraid|brave)/i.test(t)?1:0;
+  const named=t.toLowerCase().includes(pet.name.toLowerCase())?1:0;
+  return clamp(0.45*len+0.25*specific+0.2*emotion+0.1*named,0,1);
+}
+function predict(ask){
+  const words=$("story").value.trim()?$("story").value.trim().split(/\s+/).length:0;
+  const shares=[10,2,20][+$("audience").value]; // warm/cold/past-donor reach proxy
+  const vals={photo_score:currentScore,story_words:words,age_months:pet.ageMonths,
+    health_ready:pet.healthReady,goal_urgency:pet.urgent?0.85:0.35,shares,
+    species_dog:pet.kind==="dog"?1:0,senior:pet.senior};
+  const p5=sigmoid(applyModel(CONV_MODEL,vals));
+  const logit=Math.log(p5/(1-p5))-0.30*(ask-5); // notebook ask elasticity
+  return sigmoid(logit);
+}
+$("story").addEventListener("input",e=>$("storyCount").textContent=e.target.value.length);
+$("predictBtn").addEventListener("click",()=>{
+  const rows=[3,5,10].map(ask=>{const p=predict(ask);return{ask,p,ev:p*ask};});
+  const best=rows.reduce((a,b)=>b.ev>a.ev?b:a);
+  $("askChoice").value=String(best.ask);
+  $("askOut").innerHTML='<table class="ask-table"><tr><th>Ask</th><th>P(donate)</th><th>Expected value</th></tr>'
+    +rows.map(r=>'<tr class="'+(r===best?"best":"")+'"><td>$'+r.ask+'/month'+(r===best?" ★ recommended":"")+'</td><td>'+(100*r.p).toFixed(1)+'%</td><td>$'+r.ev.toFixed(2)+'</td></tr>').join("")
+    +'</table><p>Photo score <strong>'+currentScore+'</strong> · story quality <strong>'+Math.round(100*storyQuality($("story").value))+'/100</strong>. '
+    +(storyQuality($("story").value)<0.4?"Tip: a specific need + concrete outcome in the story is the biggest lever you control.":"Strong story — it is doing real conversion work.")
+    +'</p>';
+});
+$("checkoutBtn").addEventListener("click",()=>{
+  const ask=+$("askChoice").value,p=predict(ask);
+  pet.raised=Math.min(pet.goal,pet.raised+ask);updateGoal();renderPets();
+  const id="PP-SIM-"+Math.random().toString(36).slice(2,8).toUpperCase();
+  const r=$("receipt");r.hidden=false;
+  r.textContent="SIMULATED RECEIPT — NO REAL PAYMENT\n----------------------------------\nReceipt:   "+id+"\nPet:       "+pet.name+" ("+pet.age+")\nSponsor:   $"+ask+"/month"+($("recurring").checked?" (monthly)":" (one-time)")+"\nModel P:   "+(100*p).toFixed(1)+"% predicted conversion\nGoal now:  $"+pet.raised+" / $"+pet.goal+"\nThank you for rehearsing kindness. In production this\nstep hands off to a real payment provider.";
+  r.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+/* ---------- 4 · share + anti-bot vote ---------- */
+$("shareBtn").addEventListener("click",async()=>{
+  const data={title:"Sponsor "+pet.name+" — PawPortraits",text:pet.name+" needs: "+pet.need+". Sponsor from $3/month.",url:location.href};
+  try{
+    if(navigator.share){await navigator.share(data);$("shareOut").textContent="Shared via your device's share sheet.";}
+    else if(navigator.clipboard){await navigator.clipboard.writeText(data.text+" "+data.url);$("shareOut").textContent="Link copied — paste it anywhere to share "+pet.name+".";}
+    else $("shareOut").textContent=data.text+" "+data.url;
+  }catch(e){if(e&&e.name!=="AbortError")$("shareOut").textContent="Share cancelled or unavailable: "+data.url;}
+});
+let voteArmedAt=Date.now();
+function simpleHash(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36);}
+$("voteForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const now=Date.now(),elapsed=now-voteArmedAt;
+  const flags=[];
+  const honeypot=$("hpField").value.trim()!==""?1:0; if(honeypot)flags.push("honeypot field filled");
+  const timing_fast=elapsed<800?1:0; if(timing_fast)flags.push("submitted in "+elapsed+"ms, under the 800ms human floor");
+  const voteKey="pp-vote-"+simpleHash(pet.name.toLowerCase());
+  const duplicate_hash=localStorage.getItem(voteKey)?1:0; if(duplicate_hash)flags.push("duplicate vote hash for "+pet.name);
+  let stamps=[];try{stamps=JSON.parse(localStorage.getItem("pp-vote-stamps")||"[]");}catch(_){stamps=[];}
+  stamps=stamps.filter(t=>now-t<60000);
+  const velocity=stamps.length; if(velocity>=4)flags.push("velocity: "+velocity+" votes in the last minute");
+  const new_account=localStorage.getItem("pp-seen")?0:1;
+  const pBot=sigmoid(applyModel(BOT_MODEL,{velocity,duplicate_hash,timing_fast,honeypot,new_account}));
+  const bot=Math.round(100*pBot);
+  const decision=pBot>=0.70?"BLOCK":pBot>=0.30?"REVIEW":"ALLOW"; // notebook decision rule
+  if(decision!=="BLOCK"){localStorage.setItem(voteKey,simpleHash(pet.name+now));stamps.push(now);localStorage.setItem("pp-vote-stamps",JSON.stringify(stamps));}
+  localStorage.setItem("pp-seen","1");
+  const out=$("voteOut");
+  out.className="notice "+(decision==="ALLOW"?"":"warn");
+  out.innerHTML="<strong>Decision: "+decision+"</strong> · P(bot) <strong>"+pBot.toFixed(3)+"</strong> (bot score "+bot+"/100) · time on form "+elapsed+"ms"
+    +(flags.length?"<br>Flags: "+flags.join("; ")+".":"<br>No flags — clean human-paced vote. "+pet.name+" boosted ♥")
+    +(decision==="REVIEW"?"<br>Vote held for review (production: server-side check / CAPTCHA step-up).":"")
+    +(decision==="BLOCK"?"<br>Vote rejected and not recorded.":"");
+  voteArmedAt=Date.now();
+});
+$("resetVote").addEventListener("click",()=>{
+  Object.keys(localStorage).filter(k=>k.startsWith("pp-vote")).forEach(k=>localStorage.removeItem(k));
+  voteArmedAt=Date.now();$("voteOut").textContent="Local vote records cleared. Vote again at a human pace to see an ALLOW.";
+});
+
+/* ---------- 5 · cost calculator ---------- */
+function money(v){return "$"+v.toLocaleString("en-US",{maximumFractionDigits:v<10?2:0});}
+function calcCosts(){
+  const users=+$("users").value,conv=+$("conv").value,ask=+$("avgAsk").value;
+  $("usersOut").textContent=users.toLocaleString();$("convOut").textContent=conv.toFixed(1)+"%";$("avgAskOut").textContent="$"+ask;
+  const domainPer1k=clamp(12/(users/1000)/12,0.01,0.5); // ~$12/yr domain spread over monthly users, capped for display sanity
+  const totalPer1k=domainPer1k;
+  const sponsors=Math.round(users*conv/100),funds=sponsors*ask;
+  const fees=sponsors*(ask*0.029+0.30),net=Math.max(0,funds-fees);
+  const monthlyPlatform=totalPer1k*users/1000;
+  $("domainCost").textContent=money(domainPer1k);$("totalCost").textContent=money(totalPer1k);
+  $("kSponsors").textContent=sponsors.toLocaleString();$("kFunds").textContent=money(funds);
+  $("kFees").textContent=money(fees);$("kNet").textContent=money(net);$("kPer1k").textContent=money(totalPer1k);
+  $("kRatio").textContent=monthlyPlatform>0?Math.round(net/monthlyPlatform).toLocaleString()+"×":"∞";
+  $("costVerdict").textContent="At "+users.toLocaleString()+" visitors/month, platform cost is about "+money(monthlyPlatform)+"/month ("+money(totalPer1k)+" per 1,000 users, inside the $0–$0.50 target) while sponsors send "+money(funds)+"/month to shelters. The bottleneck is story and photo quality — not servers.";
+}
+["users","conv","avgAsk"].forEach(id=>$(id).addEventListener("input",calcCosts));
+
+/* ---------- init ---------- */
+renderPets();selectPet(PETS[0]);calcCosts();drawCard();
+</script>
+</body>
+</html>

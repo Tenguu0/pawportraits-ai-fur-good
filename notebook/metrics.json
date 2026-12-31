@@ -1,0 +1,463 @@
+{
+  "seed": 42,
+  "data": "SYNTHETIC only (documented DGPs in pawportraits_model.py); no PetFinder.my scraping, no downloaded dataset",
+  "photo": {
+    "n_total": 4000,
+    "n_train": 3000,
+    "n_test": 1000,
+    "target": "photo appeal score 0-100 (synthetic Pawpularity-proxy)",
+    "baseline_mean_predictor_test": {
+      "mae": 9.964078259188966,
+      "rmse": 12.410735308833859,
+      "r2": -0.001003272962790458
+    },
+    "ridge_test": {
+      "mae": 5.785435213867193,
+      "rmse": 7.4120379119423445,
+      "r2": 0.6429609362186685
+    },
+    "ridge_5fold_cv_mean": {
+      "mae": 5.810813832926957,
+      "rmse": 7.325523556433607,
+      "r2": 0.6406839338297559
+    },
+    "feature_importance_by_abs_standardized_coef": [
+      {
+        "feature": "blur",
+        "coef_standardized": -3.010197274936162,
+        "abs_coef": 3.010197274936162
+      },
+      {
+        "feature": "face_proxy",
+        "coef_standardized": 2.769749870008956,
+        "abs_coef": 2.769749870008956
+      },
+      {
+        "feature": "center_subject",
+        "coef_standardized": 2.3949874998663607,
+        "abs_coef": 2.3949874998663607
+      },
+      {
+        "feature": "sharpness",
+        "coef_standardized": 2.0679500154041692,
+        "abs_coef": 2.0679500154041692
+      },
+      {
+        "feature": "brightness",
+        "coef_standardized": 2.054019084250912,
+        "abs_coef": 2.054019084250912
+      },
+      {
+        "feature": "contrast",
+        "coef_standardized": 1.5233952091122187,
+        "abs_coef": 1.5233952091122187
+      },
+      {
+        "feature": "colorfulness",
+        "coef_standardized": 1.2743635994083164,
+        "abs_coef": 1.2743635994083164
+      },
+      {
+        "feature": "saturation",
+        "coef_standardized": 0.8896685119718813,
+        "abs_coef": 0.8896685119718813
+      }
+    ],
+    "error_slices_test": {
+      "high_blur_top_quartile": {
+        "mae": 5.552104339047177,
+        "rmse": 7.1564212945720875,
+        "r2": 0.575899307033441,
+        "n": 250,
+        "mean_y": 33.230455400063704,
+        "mean_pred": 33.70338935390393,
+        "bias_pred_minus_y": 0.4729339538402247
+      },
+      "dark_bottom_quartile_brightness": {
+        "mae": 5.790119671343695,
+        "rmse": 7.249041929773567,
+        "r2": 0.6667060335423896,
+        "n": 250,
+        "mean_y": 37.82709961208039,
+        "mean_pred": 38.38143202856985,
+        "bias_pred_minus_y": 0.554332416489454
+      },
+      "senior_pet": {
+        "mae": 5.6753584222061395,
+        "rmse": 7.3054895793334484,
+        "r2": 0.6412829935060168,
+        "n": 181,
+        "mean_y": 42.60078344672237,
+        "mean_pred": 43.73681388745117,
+        "bias_pred_minus_y": 1.1360304407288049
+      },
+      "non_senior_pet": {
+        "mae": 5.809762319228183,
+        "rmse": 7.435379224620746,
+        "r2": 0.6429362990676655,
+        "n": 819,
+        "mean_y": 43.55617078228373,
+        "mean_pred": 43.605453892916636,
+        "bias_pred_minus_y": 0.049283110632911915
+      },
+      "low_face_proxy_bottom_quartile": {
+        "mae": 5.567335559359353,
+        "rmse": 7.090660627277942,
+        "r2": 0.6087087160687369,
+        "n": 250,
+        "mean_y": 35.16046439868724,
+        "mean_pred": 36.55101741893485,
+        "bias_pred_minus_y": 1.3905530202476157
+      }
+    }
+  },
+  "conversion": {
+    "n_total": 6000,
+    "n_train": 4500,
+    "n_test": 1500,
+    "positive_rate_train": 0.21155555555555555,
+    "positive_rate_test": 0.23066666666666666,
+    "baseline_majority_test": {
+      "auc": 0.5,
+      "accuracy": 0.7693333333333333,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "brier": 0.17782479012345684,
+      "log_loss": 0.5411524728547972,
+      "confusion": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 346,
+        "tn": 1154
+      },
+      "threshold": 0.5,
+      "majority_class": 0
+    },
+    "logistic_test_at_best_f1_threshold": {
+      "auc": 0.6482253233287585,
+      "accuracy": 0.526,
+      "precision": 0.2951739618406285,
+      "recall": 0.7601156069364162,
+      "f1": 0.4252223120452708,
+      "brier": 0.1699259008846236,
+      "log_loss": 0.5188420644630266,
+      "confusion": {
+        "tp": 263,
+        "fp": 628,
+        "fn": 83,
+        "tn": 526
+      },
+      "threshold": 0.16999999999999998
+    },
+    "logistic_test_at_0.5": {
+      "auc": 0.6482253233287585,
+      "accuracy": 0.7653333333333333,
+      "precision": 0.39285714285714285,
+      "recall": 0.031791907514450865,
+      "f1": 0.058823529411764705,
+      "brier": 0.1699259008846236,
+      "log_loss": 0.5188420644630266,
+      "confusion": {
+        "tp": 11,
+        "fp": 17,
+        "fn": 335,
+        "tn": 1137
+      },
+      "threshold": 0.5
+    },
+    "logistic_5fold_cv": {
+      "auc_mean": 0.6748468527670276,
+      "auc_std": 0.009520847191367766,
+      "brier_mean": 0.15838608457751763
+    },
+    "calibration_bins_test": [
+      {
+        "bin": [
+          0.0,
+          0.1
+        ],
+        "n": 217,
+        "mean_pred": 0.07305425761174683,
+        "observed_rate": 0.09216589861751152
+      },
+      {
+        "bin": [
+          0.1,
+          0.2
+        ],
+        "n": 563,
+        "mean_pred": 0.15021521934166687,
+        "observed_rate": 0.18650088809946713
+      },
+      {
+        "bin": [
+          0.2,
+          0.30000000000000004
+        ],
+        "n": 423,
+        "mean_pred": 0.24608292699201414,
+        "observed_rate": 0.26713947990543735
+      },
+      {
+        "bin": [
+          0.30000000000000004,
+          0.4
+        ],
+        "n": 198,
+        "mean_pred": 0.34317020116540936,
+        "observed_rate": 0.32323232323232326
+      },
+      {
+        "bin": [
+          0.4,
+          0.5
+        ],
+        "n": 71,
+        "mean_pred": 0.4429154326897334,
+        "observed_rate": 0.4647887323943662
+      },
+      {
+        "bin": [
+          0.5,
+          0.6000000000000001
+        ],
+        "n": 24,
+        "mean_pred": 0.5362696680235879,
+        "observed_rate": 0.4166666666666667
+      },
+      {
+        "bin": [
+          0.6000000000000001,
+          0.7000000000000001
+        ],
+        "n": 4,
+        "mean_pred": 0.6374671991164208,
+        "observed_rate": 0.25
+      },
+      {
+        "bin": [
+          0.7000000000000001,
+          0.8
+        ],
+        "n": 0,
+        "mean_pred": null,
+        "observed_rate": null
+      },
+      {
+        "bin": [
+          0.8,
+          0.9
+        ],
+        "n": 0,
+        "mean_pred": null,
+        "observed_rate": null
+      },
+      {
+        "bin": [
+          0.9,
+          1.0
+        ],
+        "n": 0,
+        "mean_pred": null,
+        "observed_rate": null
+      }
+    ],
+    "feature_importance_by_abs_standardized_coef": [
+      {
+        "feature": "photo_score",
+        "coef_standardized": 0.517013082189341,
+        "abs_coef": 0.517013082189341
+      },
+      {
+        "feature": "health_ready",
+        "coef_standardized": 0.3038692801335035,
+        "abs_coef": 0.3038692801335035
+      },
+      {
+        "feature": "goal_urgency",
+        "coef_standardized": 0.19871891143809092,
+        "abs_coef": 0.19871891143809092
+      },
+      {
+        "feature": "shares",
+        "coef_standardized": 0.14061889615815884,
+        "abs_coef": 0.14061889615815884
+      },
+      {
+        "feature": "senior",
+        "coef_standardized": -0.14012181226313242,
+        "abs_coef": 0.14012181226313242
+      },
+      {
+        "feature": "story_words",
+        "coef_standardized": 0.10565145151401269,
+        "abs_coef": 0.10565145151401269
+      },
+      {
+        "feature": "age_months",
+        "coef_standardized": -0.04859157288335645,
+        "abs_coef": 0.04859157288335645
+      },
+      {
+        "feature": "species_dog",
+        "coef_standardized": -0.011630239570571615,
+        "abs_coef": 0.011630239570571615
+      }
+    ],
+    "fairness_slices_test": {
+      "dog": {
+        "n": 894,
+        "positive_rate": 0.2550335570469799,
+        "auc": 0.6568147094462884,
+        "precision": 0.3288973384030418,
+        "recall": 0.7587719298245614,
+        "brier": 0.1818448943225187,
+        "mean_pred": 0.21191824285611774
+      },
+      "cat": {
+        "n": 606,
+        "positive_rate": 0.19471947194719472,
+        "auc": 0.6340476521255904,
+        "precision": 0.2465753424657534,
+        "recall": 0.7627118644067796,
+        "brier": 0.15234243531782782,
+        "mean_pred": 0.21431872570315857
+      },
+      "senior": {
+        "n": 169,
+        "positive_rate": 0.21301775147928995,
+        "auc": 0.6322055137844611,
+        "precision": 0.3090909090909091,
+        "recall": 0.4722222222222222,
+        "brier": 0.16146495597628474,
+        "mean_pred": 0.15229142772030305
+      },
+      "non_senior": {
+        "n": 1331,
+        "positive_rate": 0.2329075882794891,
+        "auc": 0.6492749044264005,
+        "precision": 0.2942583732057416,
+        "recall": 0.7935483870967742,
+        "brier": 0.17100020568515645,
+        "mean_pred": 0.22058212291867177
+      },
+      "recall_gap_senior_minus_non_senior": -0.321326164874552
+    },
+    "ask_tier_expected_value_test": {
+      "tiers_usd": [
+        3.0,
+        5.0,
+        10.0
+      ],
+      "assumed_elasticity": "logit P(donate|ask=a) = logit(p) - 0.30*(a-5); p = model P at $5 reference",
+      "share_recommended": {
+        "$3": 0.19666666666666666,
+        "$5": 0.8033333333333333,
+        "$10": 0.0
+      },
+      "mean_expected_value_usd_per_view": 1.0660095629315696,
+      "mean_ev_if_always_5_usd": 1.0644401896316114,
+      "rule_of_thumb_from_ev": "high p -> $10, mid p -> $5, low p -> $3 (exact cutoffs from argmax EV)"
+    }
+  },
+  "bot": {
+    "n_total": 4000,
+    "n_train": 3000,
+    "n_test": 1000,
+    "bot_rate_test": 0.19,
+    "logistic_test_at_0.5": {
+      "auc": 0.986140350877193,
+      "accuracy": 0.956,
+      "precision": 0.9147727272727273,
+      "recall": 0.8473684210526315,
+      "f1": 0.8797814207650274,
+      "brier": 0.031015815937747732,
+      "log_loss": 0.10685008549130376,
+      "confusion": {
+        "tp": 161,
+        "fp": 15,
+        "fn": 29,
+        "tn": 795
+      },
+      "threshold": 0.5
+    },
+    "decision_rule": "p<0.30 allow; 0.30<=p<0.70 review; p>=0.70 block",
+    "decision_buckets_test": {
+      "allow": {
+        "n": 798,
+        "share": 0.798,
+        "bot_rate_in_bucket": 0.020050125313283207
+      },
+      "review": {
+        "n": 43,
+        "share": 0.043,
+        "bot_rate_in_bucket": 0.4883720930232558
+      },
+      "block": {
+        "n": 159,
+        "share": 0.159,
+        "bot_rate_in_bucket": 0.9622641509433962
+      }
+    },
+    "feature_importance_by_abs_standardized_coef": [
+      {
+        "feature": "velocity",
+        "coef_standardized": 3.749078535668397,
+        "abs_coef": 3.749078535668397
+      },
+      {
+        "feature": "timing_fast",
+        "coef_standardized": 0.9725339333109347,
+        "abs_coef": 0.9725339333109347
+      },
+      {
+        "feature": "duplicate_hash",
+        "coef_standardized": 0.7625915362663093,
+        "abs_coef": 0.7625915362663093
+      },
+      {
+        "feature": "honeypot",
+        "coef_standardized": 0.7136696745314046,
+        "abs_coef": 0.7136696745314046
+      },
+      {
+        "feature": "new_account",
+        "coef_standardized": 0.5920916778065344,
+        "abs_coef": 0.5920916778065344
+      }
+    ],
+    "example_decisions": [
+      {
+        "label": "typical human",
+        "velocity": 1.0,
+        "duplicate_hash": 0,
+        "timing_fast": 0,
+        "honeypot": 0,
+        "new_account": 0,
+        "p_bot": 0.00253678678937783,
+        "decision": "allow"
+      },
+      {
+        "label": "new human, fast form",
+        "velocity": 3.0,
+        "duplicate_hash": 0,
+        "timing_fast": 1,
+        "honeypot": 0,
+        "new_account": 1,
+        "p_bot": 0.33691574210066383,
+        "decision": "review"
+      },
+      {
+        "label": "burst + duplicate + honeypot",
+        "velocity": 28.0,
+        "duplicate_hash": 1,
+        "timing_fast": 1,
+        "honeypot": 1,
+        "new_account": 1,
+        "p_bot": 0.9999999999849711,
+        "decision": "block"
+      }
+    ]
+  }
+}
