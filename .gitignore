@@ -1,3 +1,8 @@
 node_modules/
 __pycache__/
 *.pyc
+video/seg-*.mp4
+video/slides/
+video/audio/
+video/concat.txt
+video/frame-*.png
